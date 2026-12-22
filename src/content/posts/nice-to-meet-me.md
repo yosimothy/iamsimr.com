@@ -1,5 +1,5 @@
 ---
-title: "Hi, Sim. It's Me; I mean You."
+title: "Hi, Sim. It’s Me; I mean You."
 subtitle: A note from me, to me.
 date: 2026-12-21
 logNumber: 1
