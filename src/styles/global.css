@@ -106,6 +106,11 @@ a, button { transition: color 0.15s ease, border-color 0.15s ease, background-co
 .article-title { font-size: 2.05rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; margin: 0.5rem 0 0.75rem; text-wrap: balance; }
 .article-subtitle { font-size: 1.15rem; font-style: italic; color: var(--graphite); line-height: 1.5; }
 
+/* The picture under a title: shown whole, in black and white like the one on the log. */
+.article-hero { padding-bottom: 1.5rem; }
+.article-hero img { display: block; width: 100%; height: auto; border-radius: 3px; filter: grayscale(100%) contrast(1.05); }
+.article-hero figcaption { margin-top: 0.65rem; font-family: var(--mono); font-size: 0.68rem; line-height: 1.5; letter-spacing: 0.03em; text-transform: uppercase; color: var(--graphite); }
+
 .article-body { padding: 0.5rem 0 2.5rem; overflow-wrap: break-word; }
 .article-body p { margin-bottom: 1.35rem; }
 .article-body :is(h2, h3) { font-size: 1.3rem; font-weight: 500; line-height: 1.35; margin: 2rem 0 0.75rem; }
@@ -121,6 +126,7 @@ a, button { transition: color 0.15s ease, border-color 0.15s ease, background-co
 :is(.article-body, .info-section p) a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .article-body blockquote { border-left: 2px solid var(--accent); padding: 0.25rem 0 0.25rem 1.25rem; margin: 1.75rem 0; font-style: italic; font-size: 1.1rem; }
 .article-body blockquote p:last-child { margin-bottom: 0; }
+.article-body blockquote cite { display: block; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.7rem; font-style: normal; color: var(--graphite); }
 .article-body code { font-family: var(--mono); font-size: 0.8em; }
 .article-body pre { margin: 1.85rem 0; padding: 1.15rem 1.25rem; border-radius: 3px; background-color: var(--vellum) !important; overflow-x: auto; line-height: 1.6; }
 
