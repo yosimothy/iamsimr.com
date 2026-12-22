@@ -98,7 +98,7 @@ Pull requests still build in CI, so a broken change fails before it ships.
 
 ## The ledger look
 
-![The log on a wide screen: the Sim. wordmark, a black and white photo, and the first entries in a single column.](./images/this-website-log.png "one column, finite pages")
+![The log on a wide screen: the Sim. wordmark, a black and white photo of a steel bridge, and the first entries in a single column.](./images/this-website-log.png "one column, finite pages")
 
 The design borrows from an architect's drafting ledger: warm paper, one narrow column, hairline rules, and a single red. There are four entries to a sheet and a last page you can actually reach.
 

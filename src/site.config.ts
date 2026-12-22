@@ -12,7 +12,7 @@ export const SITE = {
 // Any photo works: it's cropped to 16:7 and shown in black and white.
 export const HERO = {
   src: '/hero.jpg',
-  alt: 'A lit Christmas tree beside tall arched windows.',
+  alt: 'Looking down the length of a steel bridge from underneath, above a wooded valley.',
   caption: 'Field notes, project cars & industry thoughts',
   spinning: 'The Fall Off — J. Cole',
 };
@@ -27,7 +27,7 @@ export const SECTIONS = {
   garage: {
     label: 'Filter // Garage',
     title: 'Garage Notes',
-    desc: 'Project cars, and the things I tinker with around the house.',
+    desc: 'A 2008 BMW 135i, a 2021 M5 Competition waiting its turn, and the things I tinker with around the house.',
   },
   work: {
     label: 'Filter // Work',
