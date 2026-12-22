@@ -9,7 +9,7 @@ hero:
   alt: "A post by Mac Miller from July 31, 2018: Be you. You'll be fine."
 ---
 
-I was watching Trevor Noah's podcast, [the episode with Jimmy Carr on it](https://open.spotify.com/episode/5oh2lK5BRlXwVxTOLMu4d8). He said most people go their whole lives without ever hearing themselves. Comedy is one way to fix that: put your thoughts in order, write them down, and learn to speak in your own voice.
+I was watching Trevor Noah's podcast, [the episode with Jimmy Carr on it](https://www.youtube.com/watch?v=ssOaEejtEwM). He said most people go their whole lives without ever hearing themselves. Comedy is one way to fix that: put your thoughts in order, write them down, and learn to speak in your own voice.
 
 I don't have a tight five. I do have a website.
 
