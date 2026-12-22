@@ -21,7 +21,7 @@ export const HERO = {
 
 export const POSTS_PER_PAGE = 4;
 
-export const TAGS = ['garage', 'work', 'dad life'] as const;
+export const TAGS = ['garage', 'work', 'dad life', 'note to self'] as const;
 export type Tag = (typeof TAGS)[number];
 
 // Tags with their own page. Anything else links back to the log.
