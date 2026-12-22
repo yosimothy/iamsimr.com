@@ -22,8 +22,10 @@ const { subtitle } = post.data;
     </header>
     <div class="article-body"><Content /></div>
   </article>
-  <nav class="article-nav" aria-label="More entries">
-    {newer && <a href={postUrl(newer)}><span class="article-nav-label">← Previous entry</span><span class="article-nav-title">{postTitle(newer)}</span></a>}
-    {older && <a class="next" href={postUrl(older)}><span class="article-nav-label">Next entry →</span><span class="article-nav-title">{postTitle(older)}</span></a>}
-  </nav>
+  {(newer || older) && (
+    <nav class="article-nav" aria-label="More entries">
+      {newer && <a href={postUrl(newer)}><span class="article-nav-label">← Previous entry</span><span class="article-nav-title">{postTitle(newer)}</span></a>}
+      {older && <a class="next" href={postUrl(older)}><span class="article-nav-label">Next entry →</span><span class="article-nav-title">{postTitle(older)}</span></a>}
+    </nav>
+  )}
 </Base>
