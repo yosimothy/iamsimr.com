@@ -1,0 +1,19 @@
+---
+import { excerpt, pad, postTitle, postUrl, type Post } from '../lib/posts';
+import Meta from './Meta.astro';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const { title, figure, logNumber } = post.data;
+const href = postUrl(post);
+---
+<article class="entry">
+  <Meta post={post} />
+  {title && <h2 class="entry-title"><a href={href}>{title}</a></h2>}
+  <p class="entry-excerpt">{excerpt(post)}</p>
+  {figure && (
+    <a class="entry-mini-figure" href={href} tabindex="-1" aria-hidden="true">
+      <span>[ FIG. {pad(logNumber, 3)} — {figure} ]</span><span class="view">VIEW →</span>
+    </a>
+  )}
+  <a class="read-more" href={href} aria-label={`Read full entry: ${postTitle(post)}`}>Read full entry →</a>
+</article>

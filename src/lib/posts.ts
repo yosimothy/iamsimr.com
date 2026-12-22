@@ -1,36 +1,53 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { smarten } from './markdown.mjs';
+import { POSTS_PER_PAGE, SECTIONS, type Section, type Tag } from '../site.config';
 
-/** One line in a bullet-journal log: a note, a yap, or a project. */
-export type Entry = { kind: 'note' | 'yap' | 'project'; title: string; desc: string; href: string; date?: Date; tags: string[]; draft?: boolean };
+export type Post = CollectionEntry<'posts'>;
 
-/** Published posts, newest first. Drafts show up in `npm run dev` only. */
-export async function getPosts() {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+/** Entries, newest first. Drafts show up in `npm run dev` only. */
+export async function getPosts(section?: Section): Promise<Post[]> {
+  const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
+  const seen = new Map<number, string>();
+  for (const { id, data } of posts) {
+    const other = seen.get(data.logNumber);
+    if (other) throw new Error(`logNumber ${data.logNumber} is used by both ${other}.md and ${id}.md`);
+    seen.set(data.logNumber, id);
+  }
+  return posts
+    .filter((p) => !section || p.data.tag === section)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || b.data.logNumber - a.data.logNumber);
 }
 
-export function formatDate(d: Date) {
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+/** The entries on one sheet, and how many sheets there are. */
+export function sheet(posts: Post[], page: number) {
+  const start = (page - 1) * POSTS_PER_PAGE;
+  return { posts: posts.slice(start, start + POSTS_PER_PAGE), page, total: Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE)) };
 }
 
-export function readingTime(body = '') {
-  const words = body.trim().split(/\s+/).length;
-  return `${Math.max(1, Math.round(words / 230))} min read`;
+/** Routes for sheets 2 and up: /page/2/, /garage/page/2/. Sheet 1 is the section's own address. */
+export async function laterSheets(section?: Section) {
+  const { total } = sheet(await getPosts(section), 1);
+  return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
 }
 
-/** Notes, yaps and projects together, newest first: the home page's "Latest entries". */
-export async function getEntries(limit = 6): Promise<Entry[]> {
-  const posts: Entry[] = (await getPosts()).map((p) => ({
-    kind: p.data.kind, title: p.data.title, desc: p.data.description, href: `/blog/${p.id}/`, date: p.data.date, tags: p.data.tags, draft: p.data.draft,
-  }));
-  const projects: Entry[] = (await getCollection('projects')).map((p) => ({
-    kind: 'project', title: p.data.title, desc: p.data.summary, href: `/projects/${p.id}/`, date: p.data.date, tags: [],
-  }));
-  return [...posts, ...projects]
-    .sort((a, b) => (b.date?.valueOf() ?? 0) - (a.date?.valueOf() ?? 0))
-    .slice(0, limit);
-}
+export const postUrl = (p: Post) => `/log/${p.id}/`;
+export const tagUrl = (tag: Tag) => (tag in SECTIONS ? `/${tag}/` : '/');
+export const pad = (n: number, width: number) => String(n).padStart(width, '0');
+export const logLabel = (p: Post) => `LOG. ${pad(p.data.logNumber, 3)}`;
+export const postTitle = (p: Post) => p.data.title ?? `${logLabel(p)} — Short Note`;
 
-/** Posts as log entries (for the Notes page). */
-export const postEntries = (posts: Awaited<ReturnType<typeof getPosts>>): Entry[] =>
-  posts.map((p) => ({ kind: p.data.kind, title: p.data.title, desc: p.data.description, href: `/blog/${p.id}/`, date: p.data.date, tags: p.data.tags, draft: p.data.draft }));
+export const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' });
+
+export const readTime = (p: Post) => `${Math.max(1, Math.round((p.body ?? '').trim().split(/\s+/).length / 230))} min read`;
+
+/** What the log shows for an entry: its excerpt, or its first paragraph as plain text. */
+export function excerpt(p: Post) {
+  if (p.data.excerpt) return smarten(p.data.excerpt);
+  const first = (p.body ?? '')
+    .replace(/```[\s\S]*?```/g, '')
+    .split(/\n\s*\n/)
+    .map((t) => t.trim())
+    .find((t) => t && !/^(#|!\[|>|[-*] |\d+\. )/.test(t));
+  return smarten((first ?? '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' '));
+}

@@ -1,50 +1,22 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { sanityLoader, useSanity } from './lib/sanity';
+import { TAGS } from './site.config';
 
-// Content comes from Sanity when it's configured (SANITY_PROJECT_ID is set),
-// otherwise from the Markdown files in src/content/. Either way it has to match
-// the schemas below, so a missing title or bad date fails the build instead of
-// shipping a broken page.
-
-const blog = defineCollection({
-  loader: useSanity
-    ? sanityLoader('post')
-    : glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+// One Markdown file in src/content/posts/ is one entry in the log. The file name
+// becomes its address: posts/hello-world.md is /log/hello-world/.
+// A missing date or an unknown tag fails the build instead of shipping a broken page.
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
+    title: z.string().optional(), // leave out for a short note
+    subtitle: z.string().optional(),
     date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    kind: z.enum(['note', 'yap']).default('note'),
+    logNumber: z.number().int().positive(),
+    tag: z.enum(TAGS),
+    excerpt: z.string().optional(), // shown in the log; the first paragraph if left out
+    figure: z.string().optional(), // label for the "[ FIG. 003 — ... ]" strip in the log
     draft: z.boolean().default(false),
-    // The photo at the top of a note, and up to three skimmable takeaways.
-    cover: z
-      .object({ url: z.string(), alt: z.string().nullish(), caption: z.string().nullish(), hotspot: z.object({ x: z.number(), y: z.number() }).nullish() })
-      .optional(),
-    keyPoints: z.array(z.string()).max(3).default([]),
   }),
 });
 
-const projects = defineCollection({
-  loader: useSanity
-    ? sanityLoader('project')
-    : glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    role: z.string().optional(),
-    stack: z.array(z.string()).default([]),
-    link: z.string().url().optional(),
-    repo: z.string().url().optional(),
-    order: z.number().default(100),
-    date: z.coerce.date().optional(),
-    featured: z.boolean().default(false),
-    cover: z
-      .object({ url: z.string().url(), alt: z.string().nullish(), hotspot: z.object({ x: z.number(), y: z.number() }).nullish() })
-      .optional(),
-  }),
-});
-
-export const collections = { blog, projects };
+export const collections = { posts };

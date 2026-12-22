@@ -1,0 +1,6 @@
+---
+import LogSheet from '../../../components/LogSheet.astro';
+import { laterSheets } from '../../../lib/posts';
+export const getStaticPaths = () => laterSheets('garage');
+---
+<LogSheet section="garage" page={Number(Astro.params.page)} />

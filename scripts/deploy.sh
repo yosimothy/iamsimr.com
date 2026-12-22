@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the site from published Sanity content and upload it to AWS.
+# Build the site and upload it to AWS.
 # Run from Sim's Mac (GitHub Actions can't deploy yet: the AWS account's
 # guardrails block the OIDC role it would use).
 #
