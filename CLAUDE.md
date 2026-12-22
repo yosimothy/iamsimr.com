@@ -7,7 +7,7 @@ A minimalist personal site and micro-blog: short updates and longer entries in o
 - **Colours** (variables in `src/styles/global.css`): paper `#F7F5F0`, vellum `#EDEAE2`, ink `#181817`, graphite `#6E6A63`, hairlines `rgba(24, 24, 23, 0.12)`, crimson `#B3261E`. Crimson is only for the period in `Sim.`, tags and labels, and active or hover states.
 - **Type:** Newsreader for headlines and body (18px, line-height 1.7). IBM Plex Mono for metadata, nav, dates and pagination (0.68–0.75rem, light tracking).
 - **Imagery:** the hero is a photo Sim picked (not one Sim took, so don't credit it to them), shown with `grayscale(100%) contrast(1.05)`. Don't swap it without asking.
-- **Touches:** "currently spinning" line, `LOG. 042` numbering, `SIM.LOG // REV 3.0` footer, paginated sheets of 4.
+- **Touches:** tagline "Field notes, ramblings & half-baked thoughts" (Sim's words), "currently spinning" line, `LOG. 042` numbering, `SIM.LOG // REV 3.0` footer, paginated sheets of 4.
 
 ## Constraints
 - Astro, static output, Markdown entries. Keep it light: no UI frameworks.

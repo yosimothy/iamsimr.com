@@ -1,7 +1,9 @@
 // One place for the facts about the site. Edit these and every page updates.
+const TAGLINE = 'Field notes, ramblings & half-baked thoughts';
+
 export const SITE = {
   name: 'Sim',
-  title: 'Sim. — Field Notes',
+  title: `Sim. — ${TAGLINE}`,
   description: 'Field notes on project cars, dad life, and the things I build at work and at home.',
   email: 'hey@iamsimr.com',
   github: 'https://github.com/yosimothy',
@@ -13,7 +15,7 @@ export const SITE = {
 export const HERO = {
   src: '/hero.jpg',
   alt: 'Looking down the length of a steel bridge from underneath, above a wooded valley.',
-  caption: 'Field notes, project cars & industry thoughts',
+  caption: TAGLINE,
   spinning: 'The Fall Off — J. Cole',
 };
 
