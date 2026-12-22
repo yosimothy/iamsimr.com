@@ -7,24 +7,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "note": "node scripts/note.mjs",
-    "build:drafts": "SANITY_PERSPECTIVE=drafts astro build",
     "deploy:site": "./scripts/deploy.sh"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.0",
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.4.0",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource-variable/outfit": "^5.3.0",
-    "@portabletext/to-html": "^2.0.17",
-    "@sanity/client": "^7.28.0",
-    "astro": "^5.18.0",
-    "shiki": "^3.23.0"
-  },
-  "devDependencies": {
-    "js-yaml": "^4.3.2"
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^5.18.0"
   }
 }

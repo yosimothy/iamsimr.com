@@ -1,0 +1,42 @@
+---
+/* One sheet of the log: the whole thing, or a single section, four entries at a time. */
+import Base from '../layouts/Base.astro';
+import Entry from './Entry.astro';
+import { getPosts, pad, sheet } from '../lib/posts';
+import { HERO, SECTIONS, SITE, type Section } from '../site.config';
+
+interface Props { section?: Section; page?: number; }
+const { section, page = 1 } = Astro.props;
+const { posts, total } = sheet(await getPosts(section), page);
+const intro = section && SECTIONS[section];
+const root = section ? `/${section}/` : '/';
+const url = (n: number) => (n === 1 ? root : `${root}page/${n}/`);
+const name = [intro?.title, page > 1 && `Sheet ${pad(page, 2)}`].filter(Boolean).join(' · ');
+---
+<Base title={name || undefined} description={intro?.desc} image={section ? undefined : HERO.src}>
+  {intro ? (
+    <section class="section-header">
+      <p class="section-label">{intro.label}</p>
+      <h1 class="section-title">{intro.title}</h1>
+      <p class="section-desc">{intro.desc}</p>
+    </section>
+  ) : (
+    <h1 class="sr-only">{SITE.name}'s field notes</h1>
+    <figure class="hero-frame">
+      <img class="hero-img" src={HERO.src} alt={HERO.alt} width="1280" height="560" fetchpriority="high" />
+      <figcaption class="hero-caption"><span>{HERO.caption}</span><span>♪ {HERO.spinning}</span></figcaption>
+    </figure>
+    <hr class="divider" />
+  )}
+
+  {posts.map((post) => <Entry post={post} />)}
+  {posts.length === 0 && <p class="empty">Nothing logged here yet.</p>}
+
+  {total > 1 ? (
+    <nav class="pagination" aria-label="Pagination">
+      {page > 1 ? <a class="page-link" href={url(page - 1)} rel="prev">← Newer</a> : <span class="page-off">← Newer</span>}
+      <span>{pad(page, 2)} / {pad(total, 2)}</span>
+      {page < total ? <a class="page-link" href={url(page + 1)} rel="next">Older →</a> : <span class="page-off">Older →</span>}
+    </nav>
+  ) : <div class="sheet-end"></div>}
+</Base>

@@ -1,16 +1,20 @@
 ---
-import ThemeScript from '../components/ThemeScript.astro';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE } from '../site.config';
+import serif from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import { NAV, SITE } from '../site.config';
 
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; }
-const { title, description = SITE.description, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; image?: string; }
+const { title, description = SITE.description, type = 'website', image } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}.` : SITE.title;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+
+// Everything that isn't another section belongs to the log.
+const current = NAV.slice(1).find((n) => path.startsWith(n.href)) ?? NAV[0];
 ---
 <!doctype html>
 <html lang="en">
@@ -20,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href="/fonts/hand.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -28,19 +32,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#fdfdfb" />
-    <ThemeScript />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="theme-color" content="#F7F5F0" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
-    <main id="main"><slot /></main>
-    <Footer />
+    <div class="container">
+      <header class="site-header">
+        <a href="/" class="site-title" aria-label="Sim, home">Sim<span>.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          {NAV.map((item) => (
+            <a href={item.href} class:list={['nav-link', { active: item === current }]} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer>{SITE.footer.map((line) => <span>{line}</span>)}</footer>
+    </div>
   </body>
 </html>
-<style>
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 16px; background: var(--card); padding: 0.5em 1em; z-index: 10; }
-  main { min-height: 60vh; }
-</style>

@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import { excerpt, getPosts, postTitle, postUrl } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { subtitle } = post.data;
+---
+<Base title={postTitle(post)} description={subtitle ?? excerpt(post)} type="article">
+  <div class="article-back-bar"><a class="back-link" href="/">← Back to log</a></div>
+  <article>
+    <header class="article-header">
+      <Meta post={post} />
+      <h1 class="article-title">{postTitle(post)}</h1>
+      {subtitle && <p class="article-subtitle">{subtitle}</p>}
+    </header>
+    <div class="article-body"><Content /></div>
+  </article>
+  <nav class="article-nav" aria-label="More entries">
+    {newer && <a href={postUrl(newer)}><span class="article-nav-label">← Previous entry</span><span class="article-nav-title">{postTitle(newer)}</span></a>}
+    {older && <a class="next" href={postUrl(older)}><span class="article-nav-label">Next entry →</span><span class="article-nav-title">{postTitle(older)}</span></a>}
+  </nav>
+</Base>

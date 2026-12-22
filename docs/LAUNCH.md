@@ -97,25 +97,6 @@ Access comes from the role's trust rule, which only accepts workflows from your 
 Repo → **Actions** → *Build and deploy* → **Run workflow** (or just push to `main`).
 When it's green, open <https://iamsimr.com>. 🎉
 
-## 7. Auto-deploy when you publish in Sanity
-
-The Sanity project (`j76vr3np`) and editor (<https://iamsimr.sanity.studio>) already exist,
-and the build reads from it automatically. One link is left: telling GitHub to rebuild when you hit Publish.
-
-1. Create a fine-grained GitHub token (Settings → Developer settings → Fine-grained tokens)
-   limited to this repo with **Contents: Read and write**.
-2. <https://www.sanity.io/manage> → iamsimr.com → API → **Webhooks** → Create:
-   - URL: `https://api.github.com/repos/yosimothy/iamsimr.com/dispatches`
-   - Dataset: `production`, Trigger on: Create, Update, Delete
-   - Filter: `_type in ["post", "project"]`
-   - Projection: `{"event_type": "sanity-publish"}`
-   - HTTP method: POST, Drafts: off
-   - HTTP headers: `Authorization: Bearer <your token>` and `Accept: application/vnd.github+json`
-
-*What happened:* the website is "headless". Content lives in Sanity, presentation
-lives in this repo, and the only link between them is a build that reads one from the other.
-Publish in the editor → webhook → GitHub Actions → Astro build pulls from Sanity → S3 → CloudFront.
-
 ## If something's wrong
 
 | Symptom | Likely cause |
@@ -125,7 +106,6 @@ Publish in the editor → webhook → GitHub Actions → Astro build pulls from 
 | Browser warns about the certificate | DNS for www/apex not pointing at CloudFront yet; wait for step 3. |
 | Old content after deploy | Invalidations take 1–2 minutes. Hard refresh. |
 | Email stopped arriving | Compare Route 53's records with step 1's list. |
-| Published in Sanity but nothing changed | Check the webhook's attempt log in sanity.io/manage; a 401/404 means the token or repo URL is wrong. |
 
 ## Tearing it down
 

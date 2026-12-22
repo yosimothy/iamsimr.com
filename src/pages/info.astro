@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { HERO, SITE } from '../site.config';
+
+const specs = [
+  ['Project car', '2008 BMW 135i'],
+  ['Next in line', '2021 BMW M5 Competition'],
+  ['Currently spinning', HERO.spinning],
+  ['Currently reading', 'Project Hail Mary — Andy Weir / The Autobiography of Malcolm X — Malcolm X & Alex Haley'],
+  ['Currently playing', 'GTA VI'],
+  ['Open to', 'Freelance web projects, and the right full-time role'],
+  ['Setup', 'Single-column ledger, 640px measure, Newsreader + IBM Plex Mono'],
+  ['Philosophy', 'Clean structure, quiet tools, finite pages'],
+];
+---
+<Base title="Info" description="Who Sim is, what this logbook is for, and how to get in touch.">
+  <section class="section-header">
+    <p class="section-label">Colophon // About</p>
+    <h1 class="section-title">Info &amp; Specs</h1>
+    <p class="section-desc">A quiet corner of the web for field notes, projects, and longer thoughts.</p>
+  </section>
+  <section class="info-section">
+    <p>Hey, I'm Sim. This is my logbook, somewhere between a micro-blog and a notebook. I write about project cars, being a dad, and work: the things I'm building and where I think software is headed next.</p>
+    <p>There’s no feed to fall into here. Entries are dated, sheets are short, and you can reach the end of one. I built the site from scratch to learn how a page gets from a text file to your screen, and <a href="/log/this-website/">wrote up how it works</a>.</p>
+    <p>If something here is useful, or you’d like help with a project of your own, write to me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <table class="spec-table">
+      <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+    </table>
+    <div class="contact-list">
+      <button type="button" class="contact-link" id="copy-email" data-email={SITE.email}>Copy email</button>
+      <a class="contact-link" href={SITE.github} rel="me noopener">GitHub</a>
+      <a class="contact-link" href="/rss.xml">RSS</a>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-email')!;
+  const toast = document.querySelector<HTMLElement>('#toast')!;
+  let timer: number | undefined;
+  button.addEventListener('click', async () => {
+    const email = button.dataset.email!;
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.textContent = `COPIED: ${email}`;
+    } catch {
+      toast.textContent = email; // no clipboard access: show it so it can be copied by hand
+    }
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import { formatDate, logLabel, readTime, tagUrl, type Post } from '../lib/posts';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const { tag, date } = post.data;
+---
+<div class="entry-meta">
+  <a class="tag" href={tagUrl(tag)}>{tag}</a>
+  <span>{logLabel(post)}</span>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  <span>{readTime(post)}</span>
+</div>
