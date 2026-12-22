@@ -14,4 +14,4 @@ A minimalist personal site and micro-blog: short updates and longer entries in o
 - No sidebars, dark mode, or endless scroll unless Sim asks.
 - Topics: project cars (2008 BMW 135i; 2021 M5 Competition is next), dad life, work and where the industry is headed.
 - Never invent facts about Sim in entries or on the Info page.
-- The Learn Punjabi entry doesn't name Sim's child, and its repo is private (no link).
+- If Sim writes about the Learn Punjabi app, the entry doesn't name Sim's child, and its repo is private (no link).
