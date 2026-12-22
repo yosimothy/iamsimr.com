@@ -33,9 +33,13 @@ title: Chasing a coolant seep
 subtitle: One sentence under the title, and in search results.   # optional
 date: 2026-12-22
 logNumber: 6                    # must be unique; the build tells you if it isn't
-tag: garage                     # garage, work or dad life
+tag: garage                     # garage, work, dad life or note to self
 excerpt: Shown in the log.      # optional; the first paragraph if left out
 figure: Expansion tank          # optional; the "[ FIG. 006 — EXPANSION TANK ]" strip in the log
+hero:                           # optional; a picture under the title, in black and white
+  src: ./images/photo.jpg
+  alt: What the picture shows
+  caption: A short caption      # optional
 draft: true                     # optional; only visible in `npm run dev`
 ---
 ```
